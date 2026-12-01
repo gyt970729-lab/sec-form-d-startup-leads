@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-form-d-startup-leads",
+  "title": "SEC EDGAR Form D Startup Funding Leads (No-Fund Filter + Delta)",
+  "description": "Extract freshly funded US operating startups from official SEC EDGAR Form D filings. Filters out ~65% pooled funds/SPVs/real-estate noise before charging, parses executive contacts & raise amounts, and supports daily delta mode. HTTP-only, zero proxies, MCP-ready.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 256,
+  "usesStandbyMode": false,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

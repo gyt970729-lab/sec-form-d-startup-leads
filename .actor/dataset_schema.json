@@ -1,0 +1,129 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "accessionNumber": {
+        "type": "string",
+        "title": "Accession Number",
+        "description": "SEC EDGAR unique filing accession number.",
+        "example": "0001234567-26-000001"
+      },
+      "cik": {
+        "type": "string",
+        "title": "CIK",
+        "description": "SEC Central Index Key for the issuer.",
+        "example": "0001234567"
+      },
+      "companyName": {
+        "type": "string",
+        "title": "Company Name",
+        "description": "Legal issuer entity name.",
+        "example": "Acme Robotics Inc."
+      },
+      "formType": {
+        "type": "string",
+        "title": "Form Type",
+        "description": "SEC submission type (D or D/A).",
+        "example": "D"
+      },
+      "filingDate": {
+        "type": "string",
+        "title": "Filing Date",
+        "description": "YYYY-MM-DD filing date on EDGAR.",
+        "example": "2026-11-30"
+      },
+      "industryGroup": {
+        "type": "string",
+        "title": "Industry Group",
+        "description": "SEC Form D industry group classification.",
+        "example": "Technology"
+      },
+      "totalOfferingUsd": {
+        "type": "number",
+        "title": "Total Offering (USD)",
+        "description": "Total offering amount in USD (null if indefinite).",
+        "example": 5000000
+      },
+      "totalSoldUsd": {
+        "type": "number",
+        "title": "Total Sold (USD)",
+        "description": "Amount already sold in USD.",
+        "example": 3250000
+      },
+      "city": {
+        "type": "string",
+        "title": "City",
+        "description": "Issuer headquarters city.",
+        "example": "San Francisco"
+      },
+      "state": {
+        "type": "string",
+        "title": "State/Country",
+        "description": "Issuer state or country code.",
+        "example": "CA"
+      },
+      "phone": {
+        "type": "string",
+        "title": "Phone",
+        "description": "Issuer phone number from Form D.",
+        "example": "415-555-0199"
+      },
+      "executives": {
+        "type": "array",
+        "title": "Executives & Directors",
+        "description": "Names and roles from relatedPersonsList.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "filingUrl": {
+        "type": "string",
+        "title": "SEC Filing XML URL",
+        "description": "Direct link to primary_doc.xml on sec.gov.",
+        "example": "https://www.sec.gov/Archives/edgar/data/1234567/000123456726000001/primary_doc.xml"
+      },
+      "isNew": {
+        "type": "boolean",
+        "title": "New Since Last Run",
+        "description": "True if unseen in delta state store.",
+        "example": true
+      }
+    },
+    "required": [
+      "accessionNumber",
+      "cik",
+      "companyName",
+      "formType",
+      "filingDate",
+      "industryGroup",
+      "filingUrl"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Startup Funding Leads Overview",
+      "transformation": {
+        "fields": [
+          "filingDate",
+          "companyName",
+          "industryGroup",
+          "totalOfferingUsd",
+          "totalSoldUsd",
+          "city",
+          "state",
+          "executives",
+          "filingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "filingUrl": {
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

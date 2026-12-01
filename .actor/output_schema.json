@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC Form D Startup Leads Output",
+  "properties": {
+    "leads": {
+      "type": "string",
+      "title": "Filtered Startup Funding Leads",
+      "description": "Structured operating-company Form D leads with raise amounts, industry, and executive contacts.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

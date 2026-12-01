@@ -1,0 +1,34 @@
+name: Unit Tests & Daily SEC Form D Smoke-Test
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  cloud-smoke-test:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Apify Cloud Smoke Test (Spend Capped at $0.05)
+        run: |
+          RUN_JSON=$(curl --fail-with-body -sS -X POST \
+            "https://api.apify.com/v2/actors/${{ vars.APIFY_ACTOR_ID }}/runs?build=latest&waitForFinish=120&maxTotalChargeUsd=0.05" \
+            -H "Authorization: Bearer ${{ secrets.APIFY_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d '{"lookbackDays":7,"maxItems":3}')
+          echo "$RUN_JSON" | grep -q '"status":"SUCCEEDED"\|"status": "SUCCEEDED"'

@@ -1,0 +1,79 @@
+{
+  "title": "SEC Form D Startup Funding Leads Input",
+  "description": "Fetch recent SEC Form D private placement filings and filter out pooled investment funds, SPVs, and amendments before charging.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "lookbackDays": {
+      "title": "Lookback Days",
+      "type": "integer",
+      "description": "Number of calendar days back from today (UTC) to search SEC EDGAR Form D filings.",
+      "default": 7,
+      "prefill": 7,
+      "minimum": 1,
+      "maximum": 90
+    },
+    "excludePooledFunds": {
+      "title": "Exclude Pooled Funds & SPVs",
+      "type": "boolean",
+      "description": "Filter out Pooled Investment Fund, Investment Fund, REIT, and 3(c)(1)/3(c)(7) fund filings so you only pay for operating startups.",
+      "default": true
+    },
+    "excludeRealEstate": {
+      "title": "Exclude Real Estate Syndications",
+      "type": "boolean",
+      "description": "Also exclude filings whose industryGroupType is Real Estate / Commercial Real Estate.",
+      "default": true
+    },
+    "excludeAmendments": {
+      "title": "Exclude Form D/A Amendments",
+      "type": "boolean",
+      "description": "Only return initial Form D filings and skip Form D/A amendments.",
+      "default": true
+    },
+    "minOfferingUsd": {
+      "title": "Minimum Offering Amount (USD)",
+      "type": "integer",
+      "description": "Minimum totalOfferingAmount in USD (0 = include all / undisclosed amounts).",
+      "default": 0,
+      "minimum": 0
+    },
+    "stateCodes": {
+      "title": "US State Filter (Optional)",
+      "type": "array",
+      "description": "Optional 2-letter US state/location codes (e.g., ['CA', 'NY', 'TX']). Leave empty for all states.",
+      "editor": "stringList",
+      "default": []
+    },
+    "onlyNewFilings": {
+      "title": "Delta Mode (Only New Filings)",
+      "type": "boolean",
+      "description": "If true, persists seen SEC accession numbers in stateStoreName and emits only unseen filings.",
+      "default": false
+    },
+    "stateStoreName": {
+      "title": "Delta State Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used to persist seen accession numbers when onlyNewFilings is enabled.",
+      "editor": "textfield",
+      "default": "sec-form-d-leads-state"
+    },
+    "userAgent": {
+      "title": "SEC Fair-Access User-Agent",
+      "type": "string",
+      "description": "Descriptive User-Agent required by SEC EDGAR fair-access policy (Name email@domain.com).",
+      "editor": "textfield",
+      "default": "gytlabs-sec-formd-leads contact@gytlabs.dev"
+    },
+    "maxItems": {
+      "title": "Maximum Leads to Output",
+      "type": "integer",
+      "description": "Hard cap on total output lead records for this run to control Pay-Per-Event spend.",
+      "default": 25,
+      "prefill": 3,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  },
+  "required": []
+}
