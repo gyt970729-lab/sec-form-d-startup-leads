@@ -112,9 +112,19 @@ try {
 
             const isNew = !seenAccessions.has(accessionNumber);
             const { isAmendment, has3cExemption, ...publicLead } = parsed;
-            const chargeResult = await Actor.pushData({ ...publicLead, isNew }, 'lead-result');
+            // Indefinite or unavailable amounts are optional, but must be numeric when present.
+            if (publicLead.totalOfferingUsd === null) delete publicLead.totalOfferingUsd;
+            if (publicLead.totalSoldUsd === null) delete publicLead.totalSoldUsd;
 
-            // Only mark as seen AFTER Actor.pushData succeeds (prevents delta loss on cap/abort)
+            const chargeResult = await Actor.pushData({ ...publicLead, isNew }, 'lead-result');
+            if (chargeResult?.chargedCount === 0
+                || (chargeResult?.eventChargeLimitReached && !(chargeResult.chargedCount > 0))) {
+                log.info('No lead accepted by the charged write; stopping without updating its delta state.');
+                chargeLimitReached = true;
+                break;
+            }
+
+            // A positive count can also reach the limit; keep that last successful write.
             seenAccessions.add(accessionNumber);
             pushedCount += 1;
 
